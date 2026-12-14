@@ -1,9 +1,20 @@
-let drankje = prompt("Wat wil je drinken? cola, water of koffie");
+let aantal = 0;
 
-if (drankje === "cola") {
-  document.getElementById("tekst").innerHTML = "Je krijgt een blikje cola 🥤";
-} else if (drankje === "water") {
-  document.getElementById("tekst").innerHTML = "Goed bezig, lekker gezond 💧";
-} else if (drankje === "koffie") {
-  document.getElementById("tekst").innerHTML = "Energie incoming ☕";
+function plusEen() {
+  aantal = aantal + 1;
+  document.getElementById("aantal").innerHTML = "Aantal: " + aantal;
+
+  if (aantal >= 5) {
+    document.getElementById("waarschuwing").innerHTML = "Pauze? Water is ook lekker 💧";
+  } else if (aantal >= 3) {
+    document.getElementById("waarschuwing").innerHTML = "Dat zijn er best veel… 😬";
+  } else {
+    document.getElementById("waarschuwing").innerHTML = "";
+  }
+}
+
+function reset() {
+  aantal = 0;
+  document.getElementById("aantal").innerHTML = "Aantal: " + aantal;
+  document.getElementById("waarschuwing").innerHTML = "";
 }
